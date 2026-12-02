@@ -46,7 +46,7 @@
                 <ul>
                     <li><b>faces-config.xml (AppInfoXmlBean):</b> #{appInfoXmlBean.student} — #{appInfoXmlBean.projectTitle} (#{appInfoXmlBean.appVersion})</li>
                     <li><b>ApplicationScoped:</b> #{libraryApplicationBean.libraryName} (v#{libraryApplicationBean.applicationVersion}), globalne akcje: <b>#{libraryApplicationBean.totalActions}</b></li>
-                    <li><b>SessionScoped + @Inject(Application):</b> #{librarySessionBean.appInfoFromInjectedBean}</li>
+                    <li><b>SessionScoped + @Inject(Application):</b> #{librarySessionBean.appInfoFromInjectedBean} | akcje w sesji: <b>#{librarySessionBean.sessionActions}</b></li>
                     <li><b>ViewScoped (współpraca z Session i Application):</b> #{libraryViewBean.combinedSummary}</li>
                 </ul>
                 <h:commandButton value="Wykonaj akcję na widoku (+1 View i +1 Application)"

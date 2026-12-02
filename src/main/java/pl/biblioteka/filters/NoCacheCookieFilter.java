@@ -27,7 +27,6 @@ public class NoCacheCookieFilter implements Filter {
         HttpServletResponseWrapper noCookieResponse = new HttpServletResponseWrapper(httpResponse) {
             @Override
             public void addCookie(Cookie cookie) {
-                // Blokada dodawania ciasteczek
             }
 
             @Override

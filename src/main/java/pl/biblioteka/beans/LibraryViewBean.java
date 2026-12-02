@@ -24,6 +24,7 @@ public class LibraryViewBean implements Serializable {
     public void recordViewAction() {
         this.viewClicks++;
         applicationBean.incrementTotalActions();
+        sessionBean.incrementSessionActions();
     }
 
     public String getCombinedSummary() {
@@ -32,11 +33,4 @@ public class LibraryViewBean implements Serializable {
                 + " | Akcje globalne (Application): " + applicationBean.getTotalActions();
     }
 
-    public int getViewClicks() {
-        return viewClicks;
-    }
-
-    public void setViewClicks(int viewClicks) {
-        this.viewClicks = viewClicks;
-    }
 }

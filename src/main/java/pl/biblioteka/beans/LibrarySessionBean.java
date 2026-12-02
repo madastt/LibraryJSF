@@ -13,7 +13,6 @@ import javax.annotation.PostConstruct;
 
 import pl.biblioteka.dao.BookDAO;
 import pl.biblioteka.to.BookTO;
-import java.util.Collections;
 import java.util.Comparator;
 
 
@@ -24,9 +23,8 @@ public class LibrarySessionBean implements Serializable {
 
     @Inject
     private LibraryApplicationBean applicationBean;
-
+    private int sessionActions = 0;
     private String locale = "pl";
-    private String sessionNote = "Sesja aktywna";
     private int navigationChoice = 1;
 
     public LibrarySessionBean() {
@@ -58,28 +56,12 @@ public class LibrarySessionBean implements Serializable {
         return "/logoutWindow.xhtml?faces-redirect=true";
     }
 
-    public LibraryApplicationBean getApplicationBean() {
-        return applicationBean;
-    }
-
-    public void setApplicationBean(LibraryApplicationBean applicationBean) {
-        this.applicationBean = applicationBean;
-    }
-
     public String getLocale() {
         return locale;
     }
 
     public void setLocale(String locale) {
         this.locale = locale;
-    }
-
-    public String getSessionNote() {
-        return sessionNote;
-    }
-
-    public void setSessionNote(String sessionNote) {
-        this.sessionNote = sessionNote;
     }
 
     public int getNavigationChoice() {
@@ -209,7 +191,7 @@ public class LibrarySessionBean implements Serializable {
             String t2 = b.getTitle() == null ? "" : b.getTitle();
             return "asc".equals(dir) ? t1.compareToIgnoreCase(t2) : t2.compareToIgnoreCase(t1);
         };
-        Collections.sort(ajaxBooks, comparator);
+        ajaxBooks.sort(comparator);
         applicationBean.incrementTotalActions();
     }
 
@@ -259,5 +241,12 @@ public class LibrarySessionBean implements Serializable {
         new BookDAO().delete(book.getId());
         refreshDbBooks();
         applicationBean.incrementTotalActions();
+    }
+
+    public void incrementSessionActions() {
+        this.sessionActions++;
+    }
+    public int getSessionActions() {
+        return sessionActions;
     }
 }
